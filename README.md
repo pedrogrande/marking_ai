@@ -5,10 +5,8 @@ A lightweight Python workspace for running agent-driven marking and grading work
 ## Overview
  
 - Core entry points:
-  - `marking_app/main.py`: Launches the marking app workflows and agents
+  - `main.py`: Launches the marking app workflows and agents
   - `agno_assistant.py`: Single Agno agent with a local knowledge base
-  - `sequence_of_functions_and_agents.py`: Multi-step workflow orchestrating helpers + agents
-  - Other demos: `marking_app.py`, `marking_app-openai.py`, `assignment_review_workflow.py`, `moderated_grading_workflow.py`
 - Data paths:
   - Vector knowledge: `tmp/lancedb/agno_assist_knowledge`
   - Agent/workflow state: `tmp/agents.db`, `tmp/workflow.db`
@@ -34,10 +32,6 @@ python -m pip install --upgrade pip
 
 # Install dependencies
 pip install -r requirements.txt  # if present
-# If requirements.txt is not present, install the core libs explicitly:
-pip install agno duckduckgo-search lancedb sqlite-utils textwrap3
-# For OpenAI-backed models
-pip install openai
 ```
 
 Notes:
@@ -60,21 +54,17 @@ export AGNO_WORKFLOW_DB="tmp/workflow.db"
 ```
 
 ## Running Scripts
- 
-Activate the venv first.
-
-```zsh
-source .venvs/agno/bin/activate
-```
 
 ### Marking App
  
 Run the main marking application.
 This will ingest context and student submissions, then generate marking reports.
-python marking_app.py ["Assignment Name"] ["Course Code"] ["./path/to/context"] ["./path/to/student_submissions"] --strictness [undergrad|postgrad] --model_provider [openai|other]
+`python main.py ["Assignment Name"] ["Course Code"] ["./path/to/context"] ["./path/to/student_submissions"] --strictness [undergrad|postgrad] --model_provider [openai|other]`
+
+Try this example:
 
 ```zsh
-python main.py "Dapp Analysis" "BAFI3236" "./example/context" "./example/student_submissions" --strictness undergrad --model_provider openai
+python main.py "Dapp Analysis" "BAFI3236" "./example/context" "./example/submissions" --strictness undergrad --model_provider openai
 
 ```
 

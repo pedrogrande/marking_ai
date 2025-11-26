@@ -2,4 +2,8 @@
 .github/*
 .vscode/*
 .git/*
-
+marking_reports/*
+__pycache__/*
+tmp/*
+!.vscode/mcp.json
+!*/copilot_instructions.md
